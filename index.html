@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Story 💕</title>
+    <!-- ฟอนต์ภาษาไทยน่ารักๆ จาก Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pink: #fff0f5;
+            --soft-pink: #ffe4ec;
+            --pastel-pink: #ffb6c1;
+            --deep-pink: #ff758f;
+            --text-color: #5c4349;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Mali', cursive, sans-serif;
+            background: linear-gradient(180deg, var(--bg-pink) 0%, #ffe8f0 100%);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* เอฟเฟกต์หัวใจลอยพื้นหลัง */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-bg {
+            position: absolute;
+            bottom: -50px;
+            color: var(--pastel-pink);
+            opacity: 0.5;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* การตกแต่งเพิ่มเติม */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.95) 0 6%, transparent 6.5%),
+                radial-gradient(circle at 88% 12%, rgba(255, 182, 193, 0.35) 0 10%, transparent 10.5%),
+                radial-gradient(circle at 84% 78%, rgba(255, 255, 255, 0.75) 0 8%, transparent 8.5%);
+        }
+
+        /* ส่วนหัว (Hero Section) */
+        header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 60px 20px 40px;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 55px;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--deep-pink);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 117, 143, 0.15);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            color: #7a5c63;
+            line-height: 1.9;
+            padding: 0 8px;
+        }
+
+        /* กล่องนับเวลาคบกัน */
+        .counter-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 25px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--pastel-pink);
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .counter-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(255, 117, 143, 0.22);
+        }
+
+        .counter-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--deep-pink);
+            margin-bottom: 15px;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .time-item {
+            background: var(--soft-pink);
+            padding: 12px 5px;
+            border-radius: 15px;
+        }
+
+        .time-num {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-pink);
+        }
+
+        .time-label {
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+
+        /* ส่วนไทม์ไลน์ (Timeline) */
+        .timeline-container {
+            position: relative;
+            z-index: 1;
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* เส้นตรงกลางไทม์ไลน์ */
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--pastel-pink);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 4px;
+        }
+
+        .timeline-item {
+            padding: 15px 40px;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .timeline-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        /* จุดหัวใจบนเส้นไทม์ไลน์ */
+        .timeline-item::after {
+            content: '💗';
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            right: -17px;
+            background-color: var(--white);
+            border: 3px solid var(--deep-pink);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: 0 3px 10px rgba(255, 117, 143, 0.2);
+        }
+
+        .right::after { left: -17px; }
+
+        .content-card {
+            padding: 20px;
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.25);
+            border: 1.5px solid var(--soft-pink);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(255, 117, 143, 0.22);
+        }
+
+        .date-tag {
+            display: inline-block;
+            background: var(--soft-pink);
+            color: var(--deep-pink);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .content-card h3 {
+            font-size: 1.2rem;
+            color: var(--deep-pink);
+            margin-bottom: 10px;
+        }
+
+        .memory-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            border: 2px solid var(--soft-pink);
+            background: var(--soft-pink);
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+
+        .content-card:hover .memory-img {
+            transform: scale(1.015);
+            filter: saturate(1.05);
+        }
+
+        .content-card p {
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+
+        /* จดหมายซึ้งๆ ตอนท้าย */
+        .love-letter {
+            position: relative;
+            z-index: 1;
+            max-width: 550px;
+            margin: 50px auto 80px;
+            padding: 35px 25px;
+            background: var(--white);
+            border-radius: 28px;
+            text-align: center;
+            border: 2px dashed var(--pastel-pink);
+            box-shadow: 0 12px 30px rgba(255, 117, 143, 0.18);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .love-letter:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(255, 117, 143, 0.22);
+        }
+
+        .love-letter h2 {
+            color: var(--deep-pink);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .love-letter p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: #694d54;
+        }
+
+        .surprise-btn {
+            background: linear-gradient(45deg, #ff758f, #ff9ebb);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-family: 'Mali', cursive;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 117, 143, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 117, 143, 0.5);
+        }
+
+        #secret-message {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: var(--soft-pink);
+            border-radius: 16px;
+            color: var(--deep-pink);
+            font-weight: 600;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ปรับให้แสดงผลสวยบนหน้าจอมือถือ */
+        @media screen and (max-width: 650px) {
+            header { min-height: auto; }
+            .subtitle { padding: 0 8px; }
+            .counter-box { width: calc(100% - 20px); }
+            .time-grid { gap: 6px; }
+            .time-num { font-size: 1.25rem; }
+            .love-letter { width: calc(100% - 30px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- พื้นหลังหัวใจลอย -->
+    <div class="floating-hearts" id="hearts-container"></div>
+
+    <!-- ส่วนหัวเว็บ -->
+    <header>
+        <div class="badge">✨ Just an ordinary day, made special for you ✨</div>
+        <h1>บันทึกความทรงจำของเรา 💕</h1>
+        <p class="subtitle">ถึงวันนี้จะไม่ได้เป็นวันสำคัญอะไร แต่เค้าแค่อยากทำอะไรน่ารักๆ ให้รู้ว่า... เค้ารักและขอบคุณที่มีเธออยู่ข้างๆ เสมอเลยนะ</p>
+
+        <!-- ตัวนับเวลาตั้งแต่คบกัน -->
+        <div class="counter-box">
+            <div class="counter-title">⏳ เวลาที่เราเดินข้างกันมาแล้ว...</div>
+            <div class="time-grid">
+                <div class="time-item">
+                    <span class="time-num" id="days">0</span>
+                    <span class="time-label">วัน</span>
+                </div>
+                <div class="time-item">
+                    <span class="time-num" id="hours">0</span>
+                    <span class="time-label">ชั่วโมง</span>
+                </div>
+                <div class="time-item">
+                    <span class="time-num" id="minutes">0</span>
+                    <span class="time-label">นาที</span>
+                </div>
+                <div class="time-item">
+                    <span class="time-num" id="seconds">0</span>
+                    <span class="time-label">วินาที</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ไทม์ไลน์ความทรงจำ -->
+    <section class="timeline-container">
+
+        <!-- ช่วงเวลาที่ 1 -->
+        <div class="timeline-item left">
+            <div class="content-card">
+                <span class="date-tag">จุดเริ่มต้นของเรา 🌱</span>
+                <h3>วันแรกที่เราได้รู้จักกัน</h3>
+                <!-- 👉 แก้ไขตรงนี้: เปลี่ยนลิงก์รูปภาพเป็นชื่อไฟล์รูปของตัวเอง เช่น pic1.jpg -->
+                <img src="d3v_emotes_1795867042123.jpg" alt="Memory 1" class="memory-img">
+                <p>ยังจำความรู้สึกตอนแรกที่คุยกันได้อยู่เลย เค้าไม่คิดเลยว่าคนคนนี้จะกลายมาเป็นความสบายใจที่สุดในชีวิตของเค้าได้ขนาดนี้</p>
+            </div>
+        </div>
+
+        <!-- ช่วงเวลาที่ 2 -->
+        <div class="timeline-item right">
+            <div class="content-card">
+                <span class="date-tag">วันที่ตกลงเป็นแฟนกัน 💑</span>
+                <h3>วันที่ "เรา" เริ่มต้นขึ้น</h3>
+                <!-- 👉 แก้ไขตรงนี้: เปลี่ยนรูปภาพ -->
+                <img src="d3v_emotes_1796014500232.jpg" alt="Memory 2" class="memory-img">
+                <p>ขอบคุณที่ตอบตกลงและให้โอกาสเค้าได้เข้ามาดูแลนะ ตั้งแต่วันนั้นโลกของเค้าก็สดใสขึ้นเยอะเลย</p>
+            </div>
+        </div>
+
+        <!-- ช่วงเวลาที่ 3 -->
+        <div class="timeline-item left">
+            <div class="content-card">
+                <span class="date-tag">ความทรงจำที่ชอบที่สุด 📸</span>
+                <h3>ทุกโมเมนต์ที่ได้ไปเที่ยวด้วยกัน</h3>
+                <!-- 👉 แก้ไขตรงนี้: เปลี่ยนรูปภาพ -->
+                <img src="d3v_emotes_1796022571269.jpg" alt="Memory 3" class="memory-img">
+                <p>ไม่ว่าจะไปที่ไหน กินอะไร ขอแค่มีเธออยู่ด้วย ทุกที่ก็กลายเป็นสถานที่พิเศษสำหรับเค้าเสมอเลย</p>
+            </div>
+        </div>
+
+        <!-- ช่วงเวลาที่ 4 -->
+        <div class="timeline-item right">
+            <div class="content-card">
+                <span class="date-tag">วันนี้ & วันต่อๆ ไป 🌷</span>
+                <h3>วันธรรมดาที่แสนพิเศษ</h3>
+                <!-- 👉 แก้ไขตรงนี้: เปลี่ยนรูปภาพ -->
+                <img src="d3v_emotes_1796022778877.jpg" alt="Memory 4" class="memory-img">
+                <p>ขอบคุณที่คอยรับฟัง คอยอยู่ข้างๆ ในวันที่เค้าเหนื่อย เค้าสัญญาว่าจะอยู่เป็นรอยยิ้มให้เธอแบบนี้ไปนานๆ เลยนะ</p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ข้อความซึ้งๆ ตอนท้าย -->
+    <section class="love-letter">
+        <h2>ถึงคนเก่งของเค้า 💌</h2>
+        <p>
+            "บางทีเค้าอาจจะไม่ใช่คนที่พูดเก่งหรือโรแมนติกตลอดเวลา <br>
+            แต่อยากให้รู้ไว้นะว่า ในทุกๆ วันของเค้า... เธอคือสิ่งที่ดีที่สุดที่เกิดขึ้นกับเค้าเลย <br>
+            อยู่สร้างความทรงจำน่ารักๆ แบบนี้ด้วยกันไปเรื่อยๆ นะครับ/คะ"
+        </p>
+        <button class="surprise-btn" onclick="showSurprise()">กดตรงนี้เพื่อรับความรัก 💖</button>
+        <div id="secret-message">
+            🎉 เค้ารักเธอที่สุดในโลกเลย! วันนี้ยิ้มเยอะๆ นะคนเก่งของเค้า 🥰💕
+        </div>
+    </section>
+
+    <script>
+        // ==========================================
+        // 👉 แก้ไขตรงนี้: ใส่วันที่เริ่มคบกัน (รูปแบบ ปีค.ศ.-เดือน-วัน)
+        // ตัวอย่าง: '2025-02-14T00:00:00'
+        // ==========================================
+        const startDate = new Date('2026-10-15T00:00:00'); 
+
+        // ฟังก์ชันอัปเดตตัวนับเวลา Real-time
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / 1000 / 60) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days >= 0 ? days : 0;
+            document.getElementById('hours').innerText = hours >= 0 ? hours : 0;
+            document.getElementById('minutes').innerText = minutes >= 0 ? minutes : 0;
+            document.getElementById('seconds').innerText = seconds >= 0 ? seconds : 0;
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // ฟังก์ชันสร้างหัวใจลอยพื้นหลัง
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            const icons = ['💗', '💖', '🌸', '💕', '🤍'];
+            heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+            container.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 11000);
+        }
+        setInterval(createHeart, 600);
+
+        // ฟังก์ชันแสดงการ์ดไทม์ไลน์ตอนเลื่อนหน้าจอ
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.timeline-item').forEach(item => observer.observe(item));
+
+        // ฟังก์ชันเมื่อกดปุ่มเซอร์ไพรส์ตอนท้าย
+        function showSurprise() {
+            document.getElementById('secret-message').style.display = 'block';
+            for (let i = 0; i < 25; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+        }
+    </script>
+</body>
+</html>
